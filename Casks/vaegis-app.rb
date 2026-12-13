@@ -2,8 +2,8 @@ cask "vaegis-app" do
   arch arm: "aarch64-apple-darwin", intel: "x86_64-apple-darwin"
 
   version "1.0.0"
-  # Replace sha256 with the signed SHA256SUMS-desktop digest from GitHub Releases once v1.0.0 is published.
-  sha256 :no_check
+  sha256 arm:   "46266ea40726651c79d26774de26ca023f3c663a04426915af3802c70fe95f70",
+         intel: "2a76aac8b15b8082ba87d01066790adc52d41e712e8d5347b658cd6b68c01d4d"
 
   url "https://github.com/vantbhp/vaegis/releases/download/v#{version}/VAegis-v#{version}-#{arch}.dmg",
       verified: "github.com/vantbhp/vaegis/"

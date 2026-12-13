@@ -2,16 +2,18 @@ class Vaegis < Formula
   desc "Air-gapped read-only security CLI & TUI for SAST, SARIF, prompt-injection defense, and VN compliance"
   homepage "https://v-aegis.com"
   url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.0.0.tar.gz"
-  # Replace sha256 with the exact release archive digest once tag v1.0.0 is cut on github.com/vantbhp/vaegis,
-  # or install directly from main via `brew install --HEAD vantbhp/vaegis/vaegis`.
-  sha256 :no_check
+  sha256 "a6d360cb26c31da97be133a9934090bfd5be65c68cccbde94839e81c3af8118c"
   license "Apache-2.0"
   head "https://github.com/vantbhp/vaegis.git", branch: "main"
 
   depends_on "rust" => :build
 
   def install
-    system "cargo", "install", "--locked", "--features", "onnx-runtime", *std_cargo_args(path: "crates/vaegis-lite")
+    if Hardware::CPU.arm? || OS.linux?
+      system "cargo", "install", "--locked", "--features", "onnx-runtime", *std_cargo_args(path: "crates/vaegis-lite")
+    else
+      system "cargo", "install", "--locked", "--no-default-features", *std_cargo_args(path: "crates/vaegis-lite")
+    end
   end
 
   def caveats
