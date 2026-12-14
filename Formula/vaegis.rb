@@ -1,8 +1,8 @@
 class Vaegis < Formula
   desc "Air-gapped read-only security CLI & TUI for SAST, Deps/SBOM, IaC, MCP Shield, and Multi-Host SSH Fleet"
   homepage "https://v-aegis.com"
-  url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "458fd17277e4a2b5290dc0defbb150f8dd2639cf4850696043b5cee80ed28975"
+  url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.1.2.tar.gz"
+  sha256 "a6c7b74a04971d2afb4c1aaa26eefea85a336234d0a592589c246b8318e78484"
   license "Apache-2.0"
   head "https://github.com/vantbhp/vaegis.git", branch: "main"
 
@@ -31,6 +31,7 @@ class Vaegis < Formula
         vaegis audit verify
         vaegis inspect --ssh vaegis-ro@your-vps
         vaegis fleet import-ssh && vaegis fleet inspect
+        vaegis chat --auto-llm
         vaegis llm start && vaegis bench --guard --llm
         vaegis watch --emit-systemd
     EOS
