@@ -1,8 +1,8 @@
 class Vaegis < Formula
-  desc "Air-gapped read-only security CLI & TUI for SAST, Deps/SBOM, IaC, MCP Shield, >100GB Log Forensics, and SSH Fleet"
+  desc "Air-gapped counter-agentic security CLI & TUI for MCP Runtime Firewall, SAST/Deps/IaC, Exposure Graph, >100GB Log Forensics & SSH Fleet"
   homepage "https://v-aegis.com"
-  url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.1.3.tar.gz"
-  sha256 "86c46b7600de3f14000748354338fd02d210713d87f13ea2fed94a97f8b794fd"
+  url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.1.4.tar.gz"
+  sha256 "78ef65845be6389b4e9704537945d6b7f3c06e8b27684a7693b9dfa4880699c6"
   license "Apache-2.0"
   head "https://github.com/vantbhp/vaegis.git", branch: "main"
 
@@ -27,6 +27,9 @@ class Vaegis < Formula
         vaegis demo
         vaegis doctor --plan
         vaegis scan /path/to/repo --deps --iac --mcp --fail-on high
+        vaegis graph /path/to/repo --top-chokes 5
+        vaegis mcp-proxy --server-id fs --snippet -- npx -y @modelcontextprotocol/server-filesystem /tmp
+        vaegis canary emit --kind all --label decoy
         vaegis mcp
         vaegis audit verify
         vaegis inspect --ssh vaegis-ro@your-vps
