@@ -1,9 +1,9 @@
 cask "vaegis-app" do
   arch arm: "aarch64-apple-darwin", intel: "x86_64-apple-darwin"
 
-  version "1.1.4"
-  sha256 arm:   "3c50b2c14f4b1cf03497d8270b808e1a3ef784d1c6619e27d107f618b0722e99",
-         intel: "71c58dc7838c37076323fc10fbd27c456a6bff028675f8b04f679fdffb2d7546"
+  version "1.1.5"
+  sha256 arm:   "e02fb8b4a47e4d0f49fcb377acec206b20e2952ed04e3cdbd09fc884d00ac554",
+         intel: "aff7dd2aab37bb439ef0369975543f54ae003e6c609836a41ea8d5303e006485"
 
   url "https://github.com/vantbhp/vaegis/releases/download/v#{version}/VAegis-v#{version}-#{arch}.dmg",
       verified: "github.com/vantbhp/vaegis/"

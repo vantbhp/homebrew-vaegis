@@ -1,8 +1,8 @@
 class Vaegis < Formula
   desc "Air-gapped counter-agentic security CLI & TUI for MCP Runtime Firewall, SAST/Deps/IaC, Exposure Graph, >100GB Log Forensics & SSH Fleet"
   homepage "https://v-aegis.com"
-  url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.1.4.tar.gz"
-  sha256 "78ef65845be6389b4e9704537945d6b7f3c06e8b27684a7693b9dfa4880699c6"
+  url "https://github.com/vantbhp/vaegis/archive/refs/tags/v1.1.5.tar.gz"
+  sha256 "c717634b02f9008384dec9ae1ea867d971771e7d3f6dfdaebf2bdf8dc5e94a21"
   license "Apache-2.0"
   head "https://github.com/vantbhp/vaegis.git", branch: "main"
 
@@ -35,6 +35,7 @@ class Vaegis < Formula
         vaegis inspect --ssh vaegis-ro@your-vps
         vaegis fleet import-ssh && vaegis fleet inspect
         vaegis log analyze /var/log/nginx/access.log.1.gz --triage --auto-llm
+        vaegis knowledge status && vaegis knowledge query "latest CVEs" --rerank
         vaegis chat --auto-llm
         vaegis llm start && vaegis bench --guard --llm
         vaegis watch --emit-systemd
